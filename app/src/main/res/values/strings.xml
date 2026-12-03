@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenClash</string>
+    <string name="nav_status">Estado</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_files">Perfiles</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_logs">Logs</string>
+</resources>

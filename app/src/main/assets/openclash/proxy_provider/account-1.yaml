@@ -1,0 +1,44 @@
+proxies:
+- name: ⚡ Vless-WS-TLS
+  type: vless
+  server: vpn.ejemplo.com
+  port: 443
+  uuid: 00000000-0000-0000-0000-000000000000
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: vpn.ejemplo.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: cdn.ejemplo.com
+#=================================================
+- name: 🛡️ Trojan-1
+  type: trojan
+  server: domain/ip
+  port: 443
+  password: password
+  udp: true
+  sni: domain
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /path
+    headers:
+      Host: domain
+#=================================================
+- name: 🛡️ Trojan2
+  type: trojan
+  server: domain/ip
+  port: 443
+  password: password
+  udp: true
+  sni: domain
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /path
+    headers:
+      Host: domain

@@ -1,0 +1,2 @@
+-keep class com.openclash.android.TProxyService { *; }
+-keep class org.yaml.snakeyaml.** { *; }

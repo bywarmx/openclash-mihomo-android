@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oc_bg"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Modo de Operación"
+            android:textColor="@color/oc_text_secondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spinnerOpMode"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/oc_surface" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dashboard por Defecto"
+            android:textColor="@color/oc_text_secondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spinnerDefaultDash"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/oc_surface" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nivel de Log"
+            android:textColor="@color/oc_text_secondary"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spinnerLogLevel"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/oc_surface" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:hint="Secret / Contraseña Dashboard">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSecret"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:hint="HTTP Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etHttpPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:hint="SOCKS Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSocksPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Mixed Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMixedPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:hint="DNS Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDnsPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:hint="API Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etControllerPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="WebUI Port">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDashPort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swSniffer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Habilitar Meta Sniffer (TLS/HTTP/QUIC)" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swCustomDns"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Inyectar DNS OpenClash (Fake-IP)" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swUnifiedDelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Unified Delay" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swTcpConcurrent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TCP Concurrent" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swIpv6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Habilitar IPv6" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swAllowLan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Permitir LAN / Hotspot (bind 0.0.0.0)" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveSettings"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:text="Guardar Ajustes" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetIpk"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Restaurar Archivos del IPK 0.47.110"
+            android:textColor="@color/oc_warning" />
+
+    </LinearLayout>
+</ScrollView>

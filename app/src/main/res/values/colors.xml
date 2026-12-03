@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oc_primary">#0F6CBD</color>
+    <color name="oc_primary_dark">#094B85</color>
+    <color name="oc_accent">#10B981</color>
+    <color name="oc_danger">#EF4444</color>
+    <color name="oc_warning">#F59E0B</color>
+    <color name="oc_bg">#0F172A</color>
+    <color name="oc_surface">#1E293B</color>
+    <color name="oc_surface_alt">#263449</color>
+    <color name="oc_text_primary">#F8FAFC</color>
+    <color name="oc_text_secondary">#94A3B8</color>
+    <color name="oc_border">#334155</color>
+</resources>
