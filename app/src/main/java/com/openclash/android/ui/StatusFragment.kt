@@ -150,16 +150,11 @@ class StatusFragment : Fragment() {
         val rawVer = snap.coreVersion.takeIf { snap.running && it.isNotBlank() } ?: resolvedCoreVersion
         val shortVer = Regex("""v\d+\.\d+\.\d+""").find(rawVer)?.value
         val coreLabel = if (shortVer != null) "Mihomo $shortVer" else rawVer.substringBefore(" android").trim()
-        val hasGeo = java.io.File(app.repo.rootDir, "GeoSite.dat").exists() &&
-            java.io.File(app.repo.rootDir, "Country.mmdb").exists()
 
-        val shortAbi = abi.substringBefore("-")
         binding.tvOpBadge.text = if (s.operationMode == "vpn") "VPN TUN" else "SOLO PROXY"
         binding.tvPortsInfo.text = "HTTP: ${s.httpPort} | SOCKS: ${s.socksPort} | Mixed: ${s.mixedPort}\nDNS: ${s.dnsPort} | API: 127.0.0.1:${s.controllerPort} | WebUI: ${s.dashboardPort}"
         binding.tvCoreEngineVal.text = coreLabel
-        binding.tvCoreTunVal.text = if (s.operationMode == "vpn") "hev-tun · $shortAbi" else "Proxy · $shortAbi"
-        binding.tvCoreDnsVal.text = "Fake-IP · Sniffer ${if (s.enableSniffer) "ON" else "OFF"}"
-        binding.tvCoreProtoVal.text = if (hasGeo) "VLESS · Geo OK" else "VLESS · Trojan"
+        binding.tvCoreSubVal.text = "libmihomo.so · $abi"
     }
 
     private fun refreshConfigSpinner() {
