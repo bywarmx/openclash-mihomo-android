@@ -1,37 +1,12 @@
 proxies:
-- name: ⚡ Vless-Reality
-  type: vless
-  server: reality.ejemplo.com
-  port: 443
-  uuid: 00000000-0000-0000-0000-000000000000
-  network: tcp
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: REEMPLAZA_PUBLIC_KEY_REALITY
-    short-id: 12345678
+- name: 🔐 SSHKIT Singapore 1
+  type: ssh
+  server: ssh-sg1.sshkit.org
+  port: 442
+  username: sshkit-394034313
+  password: "123"
 #=================================================
 - name: 🚀 Vmess1
-  type: vmess
-  server: domain/ip
-  port: 443
-  uuid: xxxx2035-7dd8-48e1-876e-1cdb42657356
-  alterId: 0
-  cipher: auto
-  udp: true
-  skip-cert-verify: true
-  tls: true
-  servername: domain
-  network: ws
-  ws-opts:
-    path: /path
-    headers:
-      Host: domain
-#=================================================
-- name: 🚀 Vmess2
   type: vmess
   server: domain/ip
   port: 443

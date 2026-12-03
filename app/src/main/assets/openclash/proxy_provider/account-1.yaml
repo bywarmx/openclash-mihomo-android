@@ -1,11 +1,4 @@
 proxies:
-- name: 🔐 SSHKIT Singapore 1
-  type: ssh
-  server: ssh-sg1.sshkit.org
-  port: 442
-  username: sshkit-394034313
-  password: "123"
-#=================================================
 - name: ⚡ Vless-WS-TLS
   type: vless
   server: vpn.ejemplo.com
@@ -22,21 +15,22 @@ proxies:
     headers:
       Host: cdn.ejemplo.com
 #=================================================
-- name: 🛡️ Trojan-1
-  type: trojan
-  server: domain/ip
+- name: ⚡ Vless-Reality
+  type: vless
+  server: reality.ejemplo.com
   port: 443
-  password: password
+  uuid: 00000000-0000-0000-0000-000000000000
+  network: tcp
   udp: true
-  sni: domain
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /path
-    headers:
-      Host: domain
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: REEMPLAZA_PUBLIC_KEY_REALITY
+    short-id: 12345678
 #=================================================
-- name: 🛡️ Trojan2
+- name: 🛡️ Trojan-1
   type: trojan
   server: domain/ip
   port: 443

@@ -43,6 +43,15 @@ object ConfigCompiler {
         root["geodata-mode"] = true
         root["geodata-loader"] = "memconservative"
 
+        val profileMap = (root["profile"] as? Map<*, *>)
+            ?.entries
+            ?.associateTo(linkedMapOf<String, Any?>()) { (k, v) -> k.toString() to v }
+            ?: linkedMapOf()
+        if (!profileMap.containsKey("store-selected")) {
+            profileMap["store-selected"] = true
+        }
+        root["profile"] = profileMap
+
         if (settings.enableCustomDns || !root.containsKey("dns")) {
             val dnsMap = linkedMapOf<String, Any?>(
                 "enable" to true,

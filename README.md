@@ -2,9 +2,9 @@
 
 Port nativo para Android de **OpenClash (`0.47.110`)** impulsado por el núcleo oficial **Mihomo (`libmihomo.so`)**, interfaz VPN TUN (`libhev-socks5-tunnel.so` + `MapDNS`), perfiles **REYRE** (`reyre-k.yaml` / `reyre-s.yaml`), bases geográficas (`Country.mmdb` + `GeoSite.dat`) y los tres paneles web integrados **Yacd**, **Metacubexd (MetaXD)** y **Zashboard (Zash)**.
 
-Incluye nodos de ejemplo listos dentro de `proxy_provider/account-1.yaml` y `proxy_provider/account-2.yaml`:
-- **SSH (`type: ssh`):** `🔐 SSHKIT Singapore 1` (Dropbear puerto `442`)
-- **VLESS (`type: vless`):** `⚡ Vless-WS-TLS` y `⚡ Vless-Reality` (`xtls-rprx-vision`)
+Incluye nodos de ejemplo listos y separados por proveedor en `proxy_provider`:
+- **`account-1.yaml` (`Acc1`):** plantillas VLESS (`⚡ Vless-WS-TLS` y `⚡ Vless-Reality` `xtls-rprx-vision`)
+- **`account-2.yaml` (`Acc2`):** nodo SSH (`🔐 SSHKIT Singapore 1`, Dropbear puerto `442`) y plantilla VMess
 
 ---
 
@@ -39,7 +39,7 @@ Incluye nodos de ejemplo listos dentro de `proxy_provider/account-1.yaml` y `pro
 
 ## Instalación en Android
 
-1. Descarga **`OpenClash-0.47.114-Android.apk`** desde la sección **Releases** (`https://github.com/bywarmx/openclash-mihomo-android/releases`).
+1. Descarga **`OpenClash-0.47.115-Android.apk`** desde la sección **Releases** (`https://github.com/bywarmx/openclash-mihomo-android/releases`).
 2. Habilita **Instalar aplicaciones de orígenes desconocidos** en Android si el sistema lo pide e instala el APK (`arm64-v8a`, `armeabi-v7a` y `x86_64` incluidos).
 3. Al abrir la app por primera vez, se extraen automáticamente desde `assets/openclash/` las configuraciones `reyre-k.yaml`, `reyre-s.yaml`, `Country.mmdb`, `GeoSite.dat`, `rule_provider/` y `proxy_provider/`.
 4. Cuando toques **Iniciar OpenClash** en modo VPN, acepta el permiso de **Solicitud de conexión VPN** y de **Notificaciones** de Android.
@@ -71,7 +71,7 @@ proxies:
       Host: cdn.ejemplo.com
 ```
 
-### 2. VLESS XTLS Vision + Reality (`proxy_provider/account-2.yaml`)
+### 2. VLESS XTLS Vision + Reality (`proxy_provider/account-1.yaml`)
 
 ```yaml
 proxies:
@@ -91,7 +91,7 @@ proxies:
     short-id: 12345678
 ```
 
-### 3. SSH Dropbear de ejemplo (`proxy_provider/account-1.yaml`)
+### 3. SSH Dropbear de ejemplo (`proxy_provider/account-2.yaml`)
 
 ```yaml
 proxies:
