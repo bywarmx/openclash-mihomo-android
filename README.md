@@ -2,7 +2,9 @@
 
 Port nativo para Android de **OpenClash (`0.47.110`)** impulsado por el núcleo oficial **Mihomo (`libmihomo.so`)**, interfaz VPN TUN (`libhev-socks5-tunnel.so` + `MapDNS`), perfiles **REYRE** (`reyre-k.yaml` / `reyre-s.yaml`), bases geográficas (`Country.mmdb` + `GeoSite.dat`) y los tres paneles web integrados **Yacd**, **Metacubexd (MetaXD)** y **Zashboard (Zash)**.
 
-Incluye nodos **VLESS de ejemplo** (`⚡ Vless-WS-TLS` y `⚡ Vless-Reality`) listos dentro de `proxy_provider/account-1.yaml` y `proxy_provider/account-2.yaml` para editar y conectar de inmediato.
+Incluye nodos de ejemplo listos dentro de `proxy_provider/account-1.yaml` y `proxy_provider/account-2.yaml`:
+- **SSH (`type: ssh`):** `🔐 SSHKIT Singapore 1` (Dropbear puerto `442`)
+- **VLESS (`type: vless`):** `⚡ Vless-WS-TLS` y `⚡ Vless-Reality` (`xtls-rprx-vision`)
 
 ---
 
@@ -10,7 +12,7 @@ Incluye nodos **VLESS de ejemplo** (`⚡ Vless-WS-TLS` y `⚡ Vless-Reality`) li
 
 1. [Arquitectura y puertos](#arquitectura-y-puertos)
 2. [Instalación en Android](#instalación-en-android)
-3. [VLESS de ejemplo precargado (WS+TLS y Reality)](#vless-de-ejemplo-precargado-wstls-y-reality)
+3. [Nodos de ejemplo precargados (VLESS y SSH)](#nodos-de-ejemplo-precargados-vless-y-ssh)
 4. [Manual de uso por pestañas](#manual-de-uso-por-pestañas)
 5. [Modos VPN TUN + Mihomo vs Solo Proxy Local](#modos-vpn-tun--mihomo-vs-solo-proxy-local)
 6. [Paneles Web (`YACD`, `MetaXD`, `Zash`)](#paneles-web-yacd-metaxd-zash)
@@ -37,16 +39,16 @@ Incluye nodos **VLESS de ejemplo** (`⚡ Vless-WS-TLS` y `⚡ Vless-Reality`) li
 
 ## Instalación en Android
 
-1. Descarga **`OpenClash-0.47.110-Android.apk`** desde la sección **Releases** (`https://github.com/bywarmx/openclash-mihomo-android/releases`).
+1. Descarga **`OpenClash-0.47.114-Android.apk`** desde la sección **Releases** (`https://github.com/bywarmx/openclash-mihomo-android/releases`).
 2. Habilita **Instalar aplicaciones de orígenes desconocidos** en Android si el sistema lo pide e instala el APK (`arm64-v8a`, `armeabi-v7a` y `x86_64` incluidos).
 3. Al abrir la app por primera vez, se extraen automáticamente desde `assets/openclash/` las configuraciones `reyre-k.yaml`, `reyre-s.yaml`, `Country.mmdb`, `GeoSite.dat`, `rule_provider/` y `proxy_provider/`.
 4. Cuando toques **Iniciar OpenClash** en modo VPN, acepta el permiso de **Solicitud de conexión VPN** y de **Notificaciones** de Android.
 
 ---
 
-## VLESS de ejemplo precargado (WS+TLS y Reality)
+## Nodos de ejemplo precargados (VLESS y SSH)
 
-Para probar **VLESS** sin armar un perfil desde cero, la app precarga ejemplos reales dentro de la carpeta `proxy_provider`:
+Para probar **VLESS** y **SSH** sin armar un perfil desde cero, la app precarga plantillas reales dentro de la carpeta `proxy_provider` (y Mihomo `libmihomo.so` soporta ambos protocolos de forma nativa sin binarios externos):
 
 ### 1. VLESS WebSocket + TLS (`proxy_provider/account-1.yaml`)
 
@@ -89,13 +91,28 @@ proxies:
     short-id: 12345678
 ```
 
-### Cómo editar tu VLESS paso a paso dentro de la app
+### 3. SSH Dropbear de ejemplo (`proxy_provider/account-1.yaml`)
+
+```yaml
+proxies:
+- name: 🔐 SSHKIT Singapore 1
+  type: ssh
+  server: ssh-sg1.sshkit.org
+  port: 442
+  username: sshkit-394034313
+  password: "123"
+```
+
+> Puedes usar cualquier servidor OpenSSH (puerto `22`) o Dropbear (`442`/`443`) cambiando `server`, `port`, `username` y `password` (si la contraseña es solo números, mantenla entre comillas como `"123"` en YAML).
+
+### Cómo editar tu VLESS o SSH paso a paso dentro de la app
 
 1. Entra a la pestaña **Perfiles**.
 2. En el selector de categoría superior elige **`proxy_provider`**.
 3. Toca **`account-1.yaml`** (o `account-2.yaml`) para abrir el editor integrado (`FileEditorActivity`).
-4. Sustituye `server`, `port`, `uuid`, `servername`, `Host`/`path` (o `public-key`/`short-id` en Reality) por los datos de tu servidor real y guarda.
-5. Regresa a **Estado**, toca **Verificar YAML** (opcional para validar sintaxis con `libmihomo.so -t`) y pulsa **Iniciar OpenClash** (o **Reiniciar** si ya estaba activo).
+4. Sustituye `server`, `port`, `uuid`/`username`/`password`, `servername`, `Host`/`path` (o `public-key`/`short-id` en Reality) por los datos de tu servidor real y guarda.
+5. Si ya habías iniciado la app antes de actualizar y quieres ver los archivos de ejemplo nuevos, ve a **Ajustes → Restaurar IPK 0.47.110**.
+6. Regresa a **Estado**, toca **Verificar YAML** (valida sintaxis con `libmihomo.so -t`) y pulsa **Iniciar OpenClash** (o **Reiniciar** si ya estaba activo).
 
 ---
 

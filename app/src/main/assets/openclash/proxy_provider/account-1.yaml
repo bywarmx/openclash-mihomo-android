@@ -1,4 +1,11 @@
 proxies:
+- name: 🔐 SSHKIT Singapore 1
+  type: ssh
+  server: ssh-sg1.sshkit.org
+  port: 442
+  username: sshkit-394034313
+  password: "123"
+#=================================================
 - name: ⚡ Vless-WS-TLS
   type: vless
   server: vpn.ejemplo.com
