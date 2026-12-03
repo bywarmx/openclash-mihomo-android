@@ -29,6 +29,7 @@ class StatusFragment : Fragment() {
     private var _binding: FragmentStatusBinding? = null
     private val binding get() = _binding!!
     private var suppressSpinnerEvent = false
+    private var resolvedCoreVersion: String = "Mihomo"
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,6 +47,18 @@ class StatusFragment : Fragment() {
 
         setupModeToggle()
         refreshPortsAndBadge()
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            val ver = MihomoProcess(requireContext(), app.repo).getVersion()
+            withContext(Dispatchers.Main) {
+                if (_binding != null) {
+                    resolvedCoreVersion = ver
+                    if (!OpenClashVpnService.state.value.running) {
+                        binding.tvCoreVersion.text = ver
+                    }
+                    refreshPortsAndBadge()
+                }
+            }
+        }
 
         binding.btnToggleVpn.setOnClickListener {
             if (OpenClashVpnService.state.value.running) {
@@ -99,14 +112,17 @@ class StatusFragment : Fragment() {
                         binding.tvServiceStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.oc_accent))
                         binding.btnToggleVpn.text = "Detener OpenClash"
                         binding.btnToggleVpn.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.oc_danger))
-                        binding.tvCoreVersion.text = snap.coreVersion
+                        if (snap.coreVersion.isNotBlank()) resolvedCoreVersion = snap.coreVersion
+                        binding.tvCoreVersion.text = resolvedCoreVersion
                     } else {
                         binding.tvServiceStatus.text = "Detenido"
                         binding.tvServiceStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.oc_text_primary))
                         binding.btnToggleVpn.text = "Iniciar OpenClash"
                         binding.btnToggleVpn.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.oc_primary))
+                        binding.tvCoreVersion.text = resolvedCoreVersion
                     }
                     binding.tvTraffic.text = "↑ ${formatBytes(snap.txBytes)}   ↓ ${formatBytes(snap.rxBytes)}"
+                    refreshPortsAndBadge()
                 }
             }
         }
@@ -127,9 +143,23 @@ class StatusFragment : Fragment() {
     }
 
     private fun refreshPortsAndBadge() {
-        val s = OpenClashApp.instance.settings
+        val app = OpenClashApp.instance
+        val s = app.settings
+        val snap = OpenClashVpnService.state.value
+        val abi = android.os.Build.SUPPORTED_ABIS.firstOrNull() ?: "arm64-v8a"
+        val rawVer = snap.coreVersion.takeIf { snap.running && it.isNotBlank() } ?: resolvedCoreVersion
+        val shortVer = Regex("""v\d+\.\d+\.\d+""").find(rawVer)?.value
+        val coreLabel = if (shortVer != null) "Mihomo $shortVer" else rawVer.substringBefore(" android").trim()
+        val hasGeo = java.io.File(app.repo.rootDir, "GeoSite.dat").exists() &&
+            java.io.File(app.repo.rootDir, "Country.mmdb").exists()
+
+        val shortAbi = abi.substringBefore("-")
         binding.tvOpBadge.text = if (s.operationMode == "vpn") "VPN TUN" else "SOLO PROXY"
         binding.tvPortsInfo.text = "HTTP: ${s.httpPort} | SOCKS: ${s.socksPort} | Mixed: ${s.mixedPort}\nDNS: ${s.dnsPort} | API: 127.0.0.1:${s.controllerPort} | WebUI: ${s.dashboardPort}"
+        binding.tvCoreEngineVal.text = coreLabel
+        binding.tvCoreTunVal.text = if (s.operationMode == "vpn") "hev-tun · $shortAbi" else "Proxy · $shortAbi"
+        binding.tvCoreDnsVal.text = "Fake-IP · Sniffer ${if (s.enableSniffer) "ON" else "OFF"}"
+        binding.tvCoreProtoVal.text = if (hasGeo) "VLESS · Geo OK" else "VLESS · Trojan"
     }
 
     private fun refreshConfigSpinner() {
