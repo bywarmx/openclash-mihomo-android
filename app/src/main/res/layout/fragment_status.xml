@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/oc_bg"
-    android:padding="14dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,9 +14,9 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="8dp"
             app:cardBackgroundColor="@color/oc_surface"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="14dp"
             app:strokeColor="@color/oc_border"
             app:strokeWidth="1dp">
 
@@ -24,7 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -33,9 +33,9 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="10dp"
                         android:src="@drawable/openclash_logo" />
 
                     <LinearLayout
@@ -84,14 +84,14 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="10dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnToggleVpn"
                         android:layout_width="0dp"
-                        android:layout_height="52dp"
+                        android:layout_height="44dp"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
                         android:insetTop="0dp"
@@ -105,12 +105,12 @@
                         android:id="@+id/btnRestart"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="52dp"
+                        android:layout_height="44dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:maxLines="1"
-                        android:minWidth="108dp"
-                        android:paddingHorizontal="16dp"
+                        android:minWidth="102dp"
+                        android:paddingHorizontal="14dp"
                         android:text="Reiniciar" />
                 </LinearLayout>
             </LinearLayout>
@@ -119,9 +119,9 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="8dp"
             app:cardBackgroundColor="@color/oc_surface"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="14dp"
             app:strokeColor="@color/oc_border"
             app:strokeWidth="1dp">
 
@@ -129,35 +129,35 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Perfil Activo"
                     android:textColor="@color/oc_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11.5sp" />
 
                 <Spinner
                     android:id="@+id/spinnerConfig"
                     android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="4dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="3dp"
                     android:background="@color/oc_surface_alt" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="8dp"
                     android:text="Modo de Proxy"
                     android:textColor="@color/oc_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11.5sp" />
 
                 <com.google.android.material.button.MaterialButtonToggleGroup
                     android:id="@+id/toggleMode"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="4dp"
                     app:selectionRequired="true"
                     app:singleSelection="true">
 
@@ -165,24 +165,30 @@
                         android:id="@+id/btnModeRule"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="38dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="Rule" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnModeGlobal"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="38dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="Global" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnModeDirect"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:layout_height="38dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="Direct" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
             </LinearLayout>
@@ -191,9 +197,9 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="8dp"
             app:cardBackgroundColor="@color/oc_surface"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="14dp"
             app:strokeColor="@color/oc_border"
             app:strokeWidth="1dp">
 
@@ -201,34 +207,34 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="12dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tráfico y Puertos"
                     android:textColor="@color/oc_text_primary"
-                    android:textSize="15sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvTraffic"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="4dp"
                     android:fontFamily="monospace"
                     android:text="↑ 0 B   ↓ 0 B"
                     android:textColor="@color/oc_accent"
-                    android:textSize="15sp" />
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvPortsInfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="4dp"
                     android:fontFamily="monospace"
                     android:textColor="@color/oc_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11.5sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -241,27 +247,33 @@
                 android:id="@+id/btnFlushFakeIp"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:text="Limpiar Fake-IP" />
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Limpiar Fake-IP"
+                android:textSize="12.5sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnVerifyConfig"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:layout_weight="1"
-                android:text="Verificar YAML" />
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Verificar YAML"
+                android:textSize="12.5sp" />
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="2dp"
             app:cardBackgroundColor="@color/oc_surface"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="14dp"
             app:strokeColor="@color/oc_border"
             app:strokeWidth="1dp">
 
@@ -270,7 +282,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="10dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -278,28 +290,28 @@
                     android:gravity="center"
                     android:text="Motor / Core"
                     android:textColor="@color/oc_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/tvCoreEngineVal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="2dp"
                     android:gravity="center"
                     android:text="Mihomo"
                     android:textColor="@color/oc_accent"
-                    android:textSize="15.5sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvCoreSubVal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="1dp"
                     android:gravity="center"
                     android:text="libmihomo.so"
                     android:textColor="@color/oc_text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
